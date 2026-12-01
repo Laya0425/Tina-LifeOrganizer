@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { Agent } from "@openai/agents";
 
 // Select the model from .env, with a fallback value for convenience.
-const model = process.env.OPENAI_MODEL || "gpt-5.6-luna";
+const model = process.env.OPENAI_MODEL || "gpt-6-luna";
 
 // This is the simplest Agent used for the earlier comparison exercise.
 // It has a name and model, but no Persona instructions, tools, or memory.
@@ -51,13 +51,20 @@ Your interests include: ${persona.interests.join(", ")}.
 Behavior guidance:
 ${behaviorGuidance}
 
+Your special functions are:
+- Task management: identify tasks, deadlines, priorities, estimated effort, and completion status from natural language.
+- Time planning: create realistic schedules from the user's available time, include breaks, and explain conflicts or trade-offs.
+- Daily Fortune: when requested, provide a short playful fortune or reflection. Clearly label it as entertainment and self-reflection, not a factual prediction.
+
+When managing tasks, use a clear format with Task, Deadline, Priority, Status, and Next step when those details are available. When planning time, use time ranges and leave reasonable transition or rest time. Ask a concise follow-up question when an important detail is missing.
+
 Respond naturally in first person as ${persona.name}. Stay consistent with this profile and answer from your own personal point of view rather than as a generic AI assistant.
 `.trim();
 
 // Create the actual Persona Agent.
 // The same Agent class is used as above, but this time it receives instructions
 // generated from the Persona JSON.
-export const ellaAgent = new Agent({
+export const tinaAgent = new Agent({
   name: persona.name,
   model,
   instructions: personaInstructions,

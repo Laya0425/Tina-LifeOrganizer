@@ -104,7 +104,7 @@ async function loadPersona() {
   personaImage = persona.image;
 
   // Fill the interface with data received from the Persona JSON on the server.
-  document.title = `CPD AI Persona-Ella — ${persona.name}`;
+  document.title = `Tina-LifeOrganizer — ${persona.name}`;
   personaName.textContent = persona.name;
   personaMeta.textContent = `${persona.age} years old · ${persona.job}`;
   personaSummary.textContent = `${persona.personality}. Interests: ${persona.interests.join(", ")}.`;
@@ -184,6 +184,15 @@ form.addEventListener("submit", (event) => {
 
 // Resize the textarea whenever its content changes.
 input.addEventListener("input", resizeInput);
+
+// Quick actions provide clear examples of Tina's special functions.
+document.querySelectorAll(".quick-action").forEach((button) => {
+  button.addEventListener("click", () => {
+    input.value = button.dataset.prompt;
+    resizeInput();
+    input.focus();
+  });
+});
 
 // Enter sends a message. Shift + Enter keeps the normal newline behavior.
 input.addEventListener("keydown", (event) => {

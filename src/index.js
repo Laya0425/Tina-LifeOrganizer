@@ -20,7 +20,7 @@ import express from "express";
 import { run } from "@openai/agents";
 
 // Import both the Persona data and the Agent built from that data.
-import { ellaAgent, persona } from "./agent.js";
+import { persona, tinaAgent } from "./agent.js";
 import {
   addTurn,
   buildAgentInput,
@@ -89,9 +89,9 @@ app.post("/api/chat", async (req, res) => {
     // Save the new user turn before running the Agent so the complete history
     // is included in the input. The history is isolated by conversationId.
     addTurn(conversationId, "user", prompt);
-    const result = await run(ellaAgent, buildAgentInput(getConversation(conversationId)));
+    const result = await run(tinaAgent, buildAgentInput(getConversation(conversationId)));
 
-    // Save Ella's answer so it can be used in the next request.
+    // Save Tina's answer so it can be used in the next request.
     addTurn(conversationId, "assistant", result.finalOutput);
 
     // Send only the final text response back to the browser as JSON.
@@ -118,5 +118,5 @@ app.delete("/api/chat/:conversationId", (req, res) => {
 
 // Start listening for browser requests.
 app.listen(port, () => {
-  console.log(`CPD AI Persona-Ella running at http://localhost:${port}`);
+  console.log(`Tina-LifeOrganizer running at http://localhost:${port}`);
 });

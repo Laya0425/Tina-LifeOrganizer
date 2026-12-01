@@ -1,9 +1,9 @@
 {
-  "name": "cpd-ai-persona-ella",
+  "name": "tina-life-organizer",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "CPD AI Persona-Ella with session memory.",
+  "description": "Tina-LifeOrganizer with task management, time planning, and daily fortune.",
   "scripts": {
     "start": "node src/index.js",
     "prompt:agent": "node scripts/prompt-agent.js",

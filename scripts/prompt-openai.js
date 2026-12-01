@@ -17,7 +17,7 @@ import { stdin as input, stdout as output } from "node:process";
 // The model has a fallback value so the program still knows which model to use
 // if OPENAI_MODEL is not written in .env.
 const apiKey = process.env.OPENAI_API_KEY;
-const model = process.env.OPENAI_MODEL || "gpt-5.6-luna";
+const model = process.env.OPENAI_MODEL || "gpt-6-luna";
 
 // API keys are required for authenticated requests.
 if (!apiKey) {

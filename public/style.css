@@ -301,6 +301,29 @@ textarea:disabled {
   font-size: 0.76rem;
 }
 
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 20px;
+  background: #ffffff;
+}
+
+.quick-action {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d9e0e7;
+  border-radius: 999px;
+  background: #f7f9fb;
+  color: #526170;
+  font-size: 0.8rem;
+}
+
+.quick-action:hover:not(:disabled) {
+  background: #edf2f6;
+  color: #2f3b49;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

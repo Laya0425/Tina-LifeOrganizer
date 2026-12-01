@@ -1,34 +1,33 @@
-# CPD AI Persona-Ella
+# Tina-LifeOrganizer
 
-CPD AI Persona-Ella is a browser-based AI persona project. Ella is a fashion designer persona powered by the OpenAI Agents SDK and designed to remember earlier messages within the same conversation.
+Tina-LifeOrganizer is a variation of the CPD AI Persona project. Tina is a cheerful life organization assistant who helps users manage tasks, plan time, and request a playful daily fortune for entertainment and self-reflection.
 
-## Features
+## Special functions
 
-- Persona identity and behavior defined in `src/personas/001.json`.
-- Express web server with a browser chat interface.
-- Session memory isolated by a browser-generated `conversationId`.
-- Conversation turns stored on the server and included in later Agent requests.
-- Input validation, failed-request rollback, and a conversation-clear endpoint.
+- Task management: identify tasks, deadlines, priorities, effort, and completion status.
+- Time planning: turn tasks and available hours into a realistic schedule with breaks.
+- Session memory: remember tasks, preferences, and planning constraints within one conversation.
+- Daily Fortune: provide a short entertainment-only fortune or reflection when requested.
+- Quick actions in the interface for planning a day, adding a task, and requesting a daily fortune.
 
 ## AI-assisted implementation plan
 
-1. Inspect the original stateless request flow in `src/index.js` and `public/app.js`.
-2. Design per-conversation memory using a browser-generated `conversationId`.
-3. Store each conversation's turns in a server-side `Map` and send the selected history to Ella.
-4. Add validation, error rollback, and a delete endpoint for clearing a conversation.
-5. Test the memory logic, JavaScript syntax, server routes, and the live browser conversation.
-6. Commit the changes and push the finished project to GitHub.
+1. Copy the working Ella session-memory project into a separate variation project.
+2. Change the persona identity and instructions from fashion designer to life organization assistant.
+3. Define Tina's task-management, time-planning, and Daily Fortune behavior.
+4. Add quick-action buttons so users can discover Tina's special functions.
+5. Keep conversation memory isolated by `conversationId` and verify that earlier tasks remain available.
+6. Test the persona configuration, memory logic, browser interface, and manual task-planning conversations.
+7. Commit and push the completed variation to its own GitHub repository.
 
-## Implementation and verification
+## Verification checklist
 
-- Added session memory in `src/memory.js` and connected it to `src/index.js`.
-- Updated `public/app.js` to send a unique conversation ID with each chat request.
-- Added `scripts/test-memory.js` and verified it with `npm run test:memory`.
-- Verified the two-turn test: “I have a dog named Cookie” → “What is my dog's name?” → Cookie.
-- Confirmed that `.env` is ignored and no API key is included in the GitHub commits.
-- Source code: [Laya0425/CPD-AI-Persona-Ella](https://github.com/Laya0425/CPD-AI-Persona-Ella)
-
-Memory is intentionally held in server RAM. It lasts while the server process is running; persistent storage across restarts is not included.
+- Tina profile loads in the browser.
+- `npm run test:memory` passes.
+- Tina can add a task with a deadline and priority.
+- Tina can create a schedule from available hours.
+- Tina labels Daily Fortune as entertainment and self-reflection, not guaranteed prediction.
+- `.env` remains ignored and no API key is committed.
 
 ## Requirements
 
@@ -38,11 +37,9 @@ Memory is intentionally held in server RAM. It lasts while the server process is
 
 ## Setup
 
-Clone the repository and install dependencies:
-
 ```bash
-git clone https://github.com/Laya0425/CPD-AI-Persona-Ella.git
-cd CPD-AI-Persona-Ella
+git clone https://github.com/Laya0425/Tina-LifeOrganizer.git
+cd Tina-LifeOrganizer
 npm install
 ```
 
@@ -53,49 +50,42 @@ OPENAI_API_KEY=your_actual_openai_api_key
 OPENAI_MODEL=gpt-6-luna
 ```
 
-Never commit `.env` or expose the API key in source code, screenshots, or documentation. `.env` is excluded by `.gitignore`.
+Never commit `.env` or expose the API key in source code. `.env` is excluded by `.gitignore`.
 
-## Run the application
+## Run
 
 ```bash
 npm start
 ```
 
-Open <http://localhost:3000> in a browser and chat with Ella. On Windows PowerShell, use `npm.cmd start` if script execution policy blocks `npm start`.
+Open <http://localhost:3000> and chat with Tina. On Windows PowerShell, use `npm.cmd start` if script execution policy blocks `npm start`.
 
 ## Test
-
-Run the memory test:
 
 ```bash
 npm run test:memory
 ```
 
-Manual verification:
+Manual examples:
 
-1. Send: `I have a dog named Cookie.`
-2. Send: `What is my dog's name?`
-3. Ella should answer that the dog's name is Cookie.
-
-The original OpenAI connectivity check can be run with:
-
-```bash
-node scripts/test-openai.js
+```text
+Add a high-priority task to finish my design project by Friday.
+I am free tomorrow from 9 AM to 5 PM. Plan my day.
+Give me a playful daily fortune for entertainment and self-reflection.
 ```
 
 ## Project structure
 
 ```text
 public/
-  index.html             Browser page
-  style.css              Visual design
-  app.js                 Browser chat interaction and conversation ID
-  assets/                Persona images
+  index.html             Tina browser interface
+  style.css              Visual design and quick actions
+  app.js                 Chat interaction and conversation ID
 src/
   index.js               Express server and API endpoints
-  agent.js               Persona Agent configuration
+  agent.js               Tina Agent configuration
   memory.js              In-memory conversation store
-  personas/001.json      Ella's profile and behavior guidance
+  personas/001.json      Tina's profile and behavior guidance
 scripts/
   test-memory.js         Session memory test
   test-openai.js         API connectivity test

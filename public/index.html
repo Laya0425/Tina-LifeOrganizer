@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CPD AI Persona-Ella</title>
+  <title>Tina-LifeOrganizer</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <main class="app-shell">
     <header class="app-header">
       <div>
-        <p class="eyebrow">CPD AI Persona-Ella</p>
-        <h1>Interview a simulated participant</h1>
+        <p class="eyebrow">Tina-LifeOrganizer</p>
+        <h1>Plan your tasks, time, and day</h1>
       </div>
       <span class="demo-badge">Demo</span>
     </header>
@@ -66,6 +66,11 @@
         <button id="sendButton" type="submit">Send</button>
       </form>
       <p class="composer-hint">Press Enter to send · Shift + Enter for a new line</p>
+      <div class="quick-actions" aria-label="Quick actions">
+        <button type="button" class="quick-action" data-prompt="Help me plan my day. I am free from 9 AM to 5 PM.">Plan my day</button>
+        <button type="button" class="quick-action" data-prompt="Add a high-priority task to finish my project by Friday.">Add a task</button>
+        <button type="button" class="quick-action" data-prompt="Give me a playful daily fortune for entertainment and self-reflection.">Daily fortune</button>
+      </div>
     </section>
   </main>
 

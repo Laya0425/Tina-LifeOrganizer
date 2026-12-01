@@ -13,7 +13,7 @@ import OpenAI from "openai";
 
 // Read configuration from environment variables instead of hard-coding secrets.
 const apiKey = process.env.OPENAI_API_KEY;
-const model = process.env.OPENAI_MODEL || "gpt-5.6-luna";
+const model = process.env.OPENAI_MODEL || "gpt-6-luna";
 
 // Fail early with a clear message if the API key is missing.
 if (!apiKey) {

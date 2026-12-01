@@ -1,4 +1,4 @@
-// In-memory session store for Ella's conversations.
+// In-memory session store for Tina's conversations.
 // Each conversation ID gets its own history, so sessions cannot share turns.
 const conversations = new Map();
 
@@ -26,6 +26,6 @@ export function clearConversation(conversationId) {
 
 export function buildAgentInput(history) {
   return history
-    .map(({ role, content }) => `${role === "user" ? "User" : "Ella"}: ${content}`)
+    .map(({ role, content }) => `${role === "user" ? "User" : "Tina"}: ${content}`)
     .join("\n\n");
 }
