@@ -58,7 +58,7 @@ Never commit `.env` or expose the API key in source code. `.env` is excluded by 
 npm start
 ```
 
-Open <http://localhost:3000> and chat with Tina. On Windows PowerShell, use `npm.cmd start` if script execution policy blocks `npm start`.
+Open <http://localhost:3000> and chat with Tina. If another local app is already using port 3000, use `PORT=3001 npm start` and open <http://localhost:3001>. On Windows PowerShell, use `npm.cmd start` if script execution policy blocks `npm start`.
 
 ## Test
 
@@ -81,6 +81,7 @@ public/
   index.html             Tina browser interface
   style.css              Visual design and quick actions
   app.js                 Chat interaction and conversation ID
+  assets/tina.png        Tina's avatar
 src/
   index.js               Express server and API endpoints
   agent.js               Tina Agent configuration
